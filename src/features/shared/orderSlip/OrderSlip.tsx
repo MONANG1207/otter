@@ -29,6 +29,7 @@ export function OrderSlip({
       ) : null}
 
       <div className={styles.header}>
+        <span className={styles.kicker}>WEIGHBRIDGE ORDER SLIP</span>
         <span className={styles.orderId}>{order.id}</span>
         <div>
           <StatusPill status={order.status} />

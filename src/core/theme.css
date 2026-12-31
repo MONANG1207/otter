@@ -8,13 +8,18 @@
 :root {
   /* Colours (§3.3) */
   --color-blue: #17324D;
+  --color-blue-hover: #102438;
   --color-yellow: #F2B705;
+  --color-yellow-hover: #E0A800;
   --color-paper: #F4F2EE;
+  --color-paper-deep: #EAE6DD;
   --color-white: #FFFFFF;
   --color-line: #DAD6CE;
   --color-slate: #5B6670;
   --color-green: #1F7A4D;
+  --color-green-bg: #E6F4EC;
   --color-rust: #A6431F;
+  --color-rust-bg: #FBEEE9;
   --color-pale-yellow: #FBF1CC;
 
   /* Typography (§3.4) */
@@ -39,6 +44,7 @@
 
   /* Radii & borders */
   --radius: 12px;
+  --radius-sm: 8px;
   --border-thin: 1px solid var(--color-line);
   --border-blue: 1.5px solid var(--color-blue);
   --border-rust: 1.5px solid var(--color-rust);
@@ -74,6 +80,7 @@ body {
   background-color: var(--color-paper);
   min-height: 100dvh;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
 button,
@@ -106,6 +113,32 @@ img {
 
 h1, h2, h3, h4, p, ul, ol {
   margin: 0;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheetUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @keyframes otp-shake {

@@ -29,9 +29,44 @@
 }
 
 .h1 {
-  font-size: var(--text-display);
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
   font-weight: 600;
-  line-height: 1.2;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.kicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-slate);
+}
+
+.lead {
+  font-size: 1.125rem;
+  color: var(--color-blue);
+}
+
+.dividerRule {
+  border: none;
+  border-top: var(--border-thin);
+  margin: 0;
+}
+
+.diagramBox {
+  background-color: var(--color-white);
+  border: var(--border-thin);
+  border-radius: var(--radius);
+  padding: var(--space-16);
+}
+
+.kvRowHighlight {
+  background-color: var(--color-pale-yellow);
+  margin: 0 calc(-1 * var(--space-16));
+  padding: var(--space-12) var(--space-16) !important;
+  border-top: 1px solid #e6cf7e;
+  border-bottom: 1px solid #e6cf7e;
 }
 
 .h2 {
@@ -76,18 +111,27 @@
 
 .rowLink {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
   padding: var(--space-16);
   background-color: var(--color-white);
   border: var(--border-thin);
   border-radius: var(--radius);
   text-decoration: none;
   color: var(--color-blue);
+  transition: border-color 0.14s ease, background-color 0.14s ease;
 }
 
 .rowLink:hover {
   background-color: var(--color-paper);
+  border-color: var(--color-blue);
+}
+
+.rowLinkMain {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
 }
 
 .kvRow {

@@ -1,3 +1,4 @@
+import { TrendUp } from '@phosphor-icons/react';
 import { useTranslation } from 'react-i18next';
 import { useNavigate } from 'react-router';
 import { formatKg } from '../../core/format';
@@ -59,10 +60,15 @@ export function FactoryHome() {
         </div>
       </div>
 
-      <div className={styles.card}>
-        <span className={styles.muted}>Steel scrap price today</span>
-        <strong style={{ fontSize: 'var(--text-title)', fontWeight: 600 }}>₹28 to ₹32 per kg</strong>
-        <span className={styles.muted}>Recent offers in your area. Sample prices for demo.</span>
+      <div className={styles.tickerCard}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+          <TrendUp size={18} color="#F2B705" />
+          <span className={styles.tickerKicker}>STEEL SCRAP PRICE TODAY</span>
+        </div>
+        <strong className={styles.tickerValue}>₹28 – ₹32 / kg</strong>
+        <span style={{ fontSize: 'var(--text-caption)', color: 'var(--color-paper-deep)' }}>
+          Recent offers in your area. Sample prices for demo.
+        </span>
       </div>
 
       {activeOrder ? (

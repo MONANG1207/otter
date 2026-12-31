@@ -1,5 +1,6 @@
 export { AppButton } from './AppButton';
 export { AppTextField } from './AppTextField';
+export { BrandMark } from './BrandMark';
 export { ChoiceChips } from './ChoiceChips';
 export { ConfirmSheet } from './ConfirmSheet';
 export { EmptyState } from './EmptyState';
@@ -11,5 +12,6 @@ export { PhotoPicker } from './PhotoPicker';
 export { SnackHost } from './Snack';
 export { snack, useAction } from './snackState';
 export { StatusPill } from './StatusPill';
+export { StepBar } from './StepBar';
 export { StickyFooter } from './StickyFooter';
 export { useLeaveGuard, usePageTitle } from './hooks';

@@ -5,6 +5,7 @@ import { Link } from 'react-router';
 import { company, hasContactInfo } from '../../../content/company';
 import { useUser } from '../../../data/session';
 import { type Lang, setLanguage } from '../../../l10n';
+import { BrandMark } from '../components';
 import { roleHome } from './guard';
 import styles from './layout.module.css';
 
@@ -39,8 +40,9 @@ export function PublicLayout({ children }: { children: ReactNode }) {
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <div className={styles.brandGroup}>
-            <Link to="/" className={styles.brand}>
-              Otter
+            <Link to="/" className={styles.brand} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+              <BrandMark size={26} />
+              <span>Otter</span>
             </Link>
             <nav className={styles.pubNav} aria-label="Public navigation">
               {headerLinks.map((l) => (

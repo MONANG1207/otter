@@ -11,8 +11,12 @@
   font-weight: 600;
   border: none;
   text-decoration: none;
-  transition: background-color 0.12s ease, border-color 0.12s ease;
+  transition: background-color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
   width: 100%;
+}
+
+.btn:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
 @media (min-width: 768px) {
@@ -365,6 +369,7 @@
   flex-direction: column;
   gap: var(--space-16);
   border-top: var(--border-thin);
+  animation: sheetUp 0.18s ease-out;
 }
 
 @media (min-width: 768px) {
@@ -450,15 +455,15 @@
   position: fixed;
   left: 0;
   right: 0;
-  bottom: 0;
-  padding: var(--space-12) var(--space-16) calc(var(--space-12) + env(safe-area-inset-bottom));
+  bottom: calc(62px + env(safe-area-inset-bottom));
+  padding: var(--space-12) var(--space-16);
   background-color: var(--color-paper);
   border-top: var(--border-thin);
-  z-index: 30;
+  z-index: 20;
 }
 
 .stickySpacer {
-  height: 84px;
+  height: 92px;
 }
 
 @media (min-width: 768px) {
@@ -471,4 +476,55 @@
   .stickySpacer {
     display: none;
   }
+}
+
+.stepBarWrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+}
+
+.stepBarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+.stepKicker {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--color-slate);
+}
+
+.stepLabel {
+  font-size: var(--text-caption);
+  font-weight: 600;
+  color: var(--color-blue);
+}
+
+.stepTrack {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 6px;
+}
+
+.stepSeg {
+  height: 5px;
+  border-radius: 3px;
+  transition: background-color 0.2s ease;
+}
+
+.stepSegDone {
+  background-color: var(--color-green);
+}
+
+.stepSegActive {
+  background-color: var(--color-yellow);
+}
+
+.stepSegTodo {
+  background-color: var(--color-line);
 }

@@ -10,6 +10,7 @@ import {
   AppButton,
   AppTextField,
   ChoiceChips,
+  StepBar,
   StickyFooter,
   snack,
   useAction,
@@ -75,7 +76,7 @@ export function PostPickup() {
   return (
     <div className={styles.formWrap}>
       <div className={styles.stackSm}>
-        <span className={styles.muted}>Step 3 of 3</span>
+        <StepBar current={3} total={3} label="Pickup" />
         <h1 className={styles.title}>Pickup details</h1>
       </div>
 

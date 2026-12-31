@@ -14,6 +14,7 @@ import {
   NumberField,
   OtpBoxes,
   PhotoPicker,
+  StepBar,
   useAction,
   usePageTitle,
 } from '../shared/components';
@@ -76,9 +77,7 @@ export function DriverTrip() {
   return (
     <div className={styles.stack}>
       <div className={styles.stackSm}>
-        <span className={styles.muted}>
-          {order.id} · Step {step} of 8
-        </span>
+        <StepBar current={step} total={8} label={order.id} />
         <h1 className={styles.title}>
           {step === 1 && 'Go to pickup'}
           {step === 2 && 'Enter pickup code'}

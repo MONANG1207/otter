@@ -17,6 +17,7 @@ import { Link, useLocation } from 'react-router';
 import type { Role } from '../../../data/models';
 import { useUser } from '../../../data/session';
 import { useDb } from '../../../data/store';
+import { BrandMark } from '../components';
 import { roleHome } from './guard';
 import styles from './layout.module.css';
 
@@ -141,8 +142,9 @@ export function AppLayout({ title, children }: { title: string; children: ReactN
       <header className={styles.header}>
         <div className={styles.headerInner}>
           <div className={styles.brandGroup}>
-            <Link to={homePath} className={styles.brand}>
-              Otter
+            <Link to={homePath} className={styles.brand} style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}>
+              <BrandMark size={26} />
+              <span>Otter</span>
             </Link>
             <span className={styles.screenTitle}>{title}</span>
           </div>

@@ -118,7 +118,7 @@ export function Offers() {
             }).format(offer.validUntil);
 
             return (
-              <div key={offer.id} className={styles.card}>
+              <div key={offer.id} className={`${styles.card} ${isBest ? styles.cardHighlight : ''}`}>
                 <div className={styles.rowBetween}>
                   <div>
                     <strong>{recycler?.company ?? 'Recycler'}</strong>

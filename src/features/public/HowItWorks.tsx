@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router';
-import { AppButton, usePageTitle } from '../shared/components';
+import { AppButton, StatusPill, usePageTitle } from '../shared/components';
 import styles from './public.module.css';
 
 const STEPS = [
@@ -19,15 +19,23 @@ export function HowItWorks() {
   return (
     <div className={styles.page}>
       <section className={styles.col}>
+        <span className={styles.kicker}>ORDER FLOW</span>
         <h1 className={styles.h1}>From factory to recycler in 7 steps</h1>
       </section>
 
       <section className={styles.col}>
         {STEPS.map((s, idx) => (
-          <div key={s.title} className={styles.card}>
-            <strong>
-              {idx + 1}. {s.title} ({s.actor})
-            </strong>
+          <div
+            key={s.title}
+            className={styles.card}
+            style={{ borderLeft: '4px solid var(--color-blue)' }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
+              <strong className="tabular">
+                0{idx + 1}. {s.title}
+              </strong>
+              <StatusPill status="open" label={s.actor} />
+            </div>
             <p>{s.desc}</p>
           </div>
         ))}

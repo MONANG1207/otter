@@ -9,6 +9,7 @@ import {
   AppButton,
   ChoiceChips,
   PhotoPicker,
+  StepBar,
   StickyFooter,
   usePageTitle,
 } from '../shared/components';
@@ -57,7 +58,7 @@ export function PostPhotos() {
   return (
     <div className={styles.formWrap}>
       <div className={styles.stackSm}>
-        <span className={styles.muted}>Step 1 of 3</span>
+        <StepBar current={1} total={3} label="Photos" />
         <h1 className={styles.title}>Add photos of the scrap</h1>
       </div>
 

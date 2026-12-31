@@ -20,6 +20,36 @@
   gap: var(--space-12);
 }
 
+.cardHighlight {
+  border: 2px solid var(--color-blue);
+}
+
+.tickerCard {
+  background-color: var(--color-blue);
+  color: var(--color-white);
+  border-radius: var(--radius);
+  padding: var(--space-16);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.tickerKicker {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-paper-deep);
+}
+
+.tickerValue {
+  font-size: var(--text-display);
+  font-weight: 600;
+  color: var(--color-yellow);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+}
+
 .noteCard {
   background-color: var(--color-pale-yellow);
   border: 1px solid #e6cf7e;

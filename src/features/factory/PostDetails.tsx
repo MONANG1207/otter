@@ -9,6 +9,7 @@ import {
   AppButton,
   ChoiceChips,
   NumberField,
+  StepBar,
   StickyFooter,
   usePageTitle,
 } from '../shared/components';
@@ -56,7 +57,7 @@ export function PostDetails() {
   return (
     <form className={styles.formWrap} onSubmit={handleNext} noValidate>
       <div className={styles.stackSm}>
-        <span className={styles.muted}>Step 2 of 3</span>
+        <StepBar current={2} total={3} label="Details" />
         <h1 className={styles.title}>Scrap details</h1>
       </div>
 
