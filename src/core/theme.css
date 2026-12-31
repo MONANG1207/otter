@@ -1,0 +1,130 @@
+@import '@fontsource/mukta/400.css';
+@import '@fontsource/mukta/500.css';
+@import '@fontsource/mukta/600.css';
+@import '@fontsource/mukta-vaani/400.css';
+@import '@fontsource/mukta-vaani/500.css';
+@import '@fontsource/mukta-vaani/600.css';
+
+:root {
+  /* Colours (§3.3) */
+  --color-blue: #17324D;
+  --color-yellow: #F2B705;
+  --color-paper: #F4F2EE;
+  --color-white: #FFFFFF;
+  --color-line: #DAD6CE;
+  --color-slate: #5B6670;
+  --color-green: #1F7A4D;
+  --color-rust: #A6431F;
+  --color-pale-yellow: #FBF1CC;
+
+  /* Typography (§3.4) */
+  --font-sans: 'Mukta', system-ui, -apple-system, sans-serif;
+  --font-gu: 'Mukta Vaani', 'Mukta', system-ui, -apple-system, sans-serif;
+
+  --text-display: 2.125rem;  /* 34px */
+  --text-title: 1.5rem;      /* 24px */
+  --text-section: 1.1875rem; /* 19px */
+  --text-body: 1.0625rem;    /* 17px */
+  --text-label: 0.875rem;    /* 14px */
+  --text-caption: 0.8125rem; /* 13px */
+  --leading: 1.35;
+
+  /* Spacing (§3.5) */
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-24: 24px;
+  --space-32: 32px;
+
+  /* Radii & borders */
+  --radius: 12px;
+  --border-thin: 1px solid var(--color-line);
+  --border-blue: 1.5px solid var(--color-blue);
+  --border-rust: 1.5px solid var(--color-rust);
+
+  /* Layout */
+  --max-tablet: 720px;
+  --max-laptop: 1120px;
+  --max-form: 560px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+:lang(gu),
+:lang(gu) body {
+  font-family: var(--font-gu);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  line-height: var(--leading);
+  color: var(--color-blue);
+  background-color: var(--color-paper);
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: var(--color-blue);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-blue);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+h1, h2, h3, h4, p, ul, ol {
+  margin: 0;
+}
+
+@keyframes otp-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-4px); }
+  80% { transform: translateX(4px); }
+}
+
+.shake-once {
+  animation: otp-shake 0.35s ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
