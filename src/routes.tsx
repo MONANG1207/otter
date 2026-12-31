@@ -7,13 +7,24 @@ import { Otp } from './features/auth/Otp';
 import { Role } from './features/auth/Role';
 import { Signup } from './features/auth/Signup';
 import { Waiting } from './features/auth/Waiting';
+import { JobDetail } from './features/driver/JobDetail';
+import { DriverJobs } from './features/driver/Jobs';
+import { DriverTrip } from './features/driver/Trip';
 import { ChangeListing } from './features/factory/ChangeListing';
 import { FactoryHome } from './features/factory/Home';
 import { Offers } from './features/factory/Offers';
+import { FactoryOrders } from './features/factory/Orders';
 import { PostDetails } from './features/factory/PostDetails';
 import { PostPhotos } from './features/factory/PostPhotos';
 import { PostPickup } from './features/factory/PostPickup';
+import { TrackOrder } from './features/factory/TrackOrder';
 import { Home as PublicHome } from './features/public/Home';
+import { RecyclerHome } from './features/recycler/Home';
+import { ListingDetail } from './features/recycler/ListingDetail';
+import { MakeOffer } from './features/recycler/MakeOffer';
+import { RecyclerOrderDetail } from './features/recycler/OrderDetail';
+import { RecyclerOrders } from './features/recycler/Orders';
+import { PayDeposit } from './features/recycler/PayDeposit';
 import { AppShell, AuthShell, PlaceholderHome, PublicShell, RouteGuard } from './features/shared/layout/shells';
 import { Profile } from './features/shared/profile/Profile';
 
@@ -60,12 +71,18 @@ export const router = createBrowserRouter([
       { path: '/factory/sell/pickup', element: <PostPickup /> },
       { path: '/factory/offers/:listingId', element: <Offers /> },
       { path: '/factory/offers/:listingId/edit', element: <ChangeListing /> },
-      { path: '/factory/orders', element: <PlaceholderHome title="Factory Orders" /> },
-      { path: '/factory/orders/:orderId', element: <PlaceholderHome title="Track order" /> },
-      { path: '/recycler', element: <PlaceholderHome title="Recycler Home" /> },
-      { path: '/recycler/orders', element: <PlaceholderHome title="Recycler Orders" /> },
-      { path: '/driver', element: <PlaceholderHome title="Driver Jobs" /> },
-      { path: '/driver/trip', element: <PlaceholderHome title="Driver Trip" /> },
+      { path: '/factory/orders', element: <FactoryOrders /> },
+      { path: '/factory/orders/:orderId', element: <TrackOrder /> },
+      { path: '/recycler', element: <RecyclerHome /> },
+      { path: '/recycler/listing/:listingId', element: <ListingDetail /> },
+      { path: '/recycler/listing/:listingId/offer', element: <MakeOffer /> },
+      { path: '/recycler/orders', element: <RecyclerOrders /> },
+      { path: '/recycler/orders/:orderId', element: <RecyclerOrderDetail /> },
+      { path: '/recycler/orders/:orderId/pay', element: <PayDeposit /> },
+      { path: '/recycler/orders/:orderId/check', element: <PlaceholderHome title="Weigh and check" /> },
+      { path: '/driver', element: <DriverJobs /> },
+      { path: '/driver/jobs/:orderId', element: <JobDetail /> },
+      { path: '/driver/trip', element: <DriverTrip /> },
       { path: '/driver/earnings', element: <PlaceholderHome title="Driver Earnings" /> },
       { path: '/admin/approvals', element: <Approvals /> },
       { path: '/admin/listings', element: <AdminListings /> },
