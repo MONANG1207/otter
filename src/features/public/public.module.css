@@ -13,14 +13,18 @@
 
 .split {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-24);
   align-items: start;
 }
 
+.split > * {
+  min-width: 0;
+}
+
 @media (min-width: 1024px) {
   .split {
-    grid-template-columns: 1.2fr 0.8fr;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   }
 }
 
