@@ -1,11 +1,12 @@
-import { useTranslation } from 'react-i18next';
+import { RouterProvider } from 'react-router';
+import { SnackHost } from './features/shared/components';
+import { router } from './routes';
 
 export default function App() {
-  const { t } = useTranslation();
   return (
-    <main style={{ padding: '16px' }}>
-      <h1>Otter</h1>
-      <p>{t('core.sellScrap')} — ₹1,50,000</p>
-    </main>
+    <>
+      <RouterProvider router={router} />
+      <SnackHost />
+    </>
   );
 }
