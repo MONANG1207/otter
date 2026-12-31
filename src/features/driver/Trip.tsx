@@ -106,6 +106,16 @@ export function DriverTrip() {
           ) : pickupProgress < 1 ? (
             <span className={styles.muted}>Driving to pickup...</span>
           ) : null}
+          <AppButton
+            variant="danger"
+            busy={busy}
+            onClick={async () => {
+              await run(() => repo.cancelJob(user.id, order.id));
+              navigate('/driver', { replace: true });
+            }}
+          >
+            Cancel job
+          </AppButton>
         </div>
       ) : null}
 

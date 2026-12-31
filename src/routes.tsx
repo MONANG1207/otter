@@ -1,12 +1,16 @@
 import { createBrowserRouter } from 'react-router';
-import { AdminListings } from './features/admin/Listings';
 import { Approvals } from './features/admin/Approvals';
+import { DisputeDetail } from './features/admin/DisputeDetail';
+import { AdminDisputes } from './features/admin/Disputes';
+import { AdminListings } from './features/admin/Listings';
+import { AdminSummary } from './features/admin/Summary';
 import { Language } from './features/auth/Language';
 import { Login } from './features/auth/Login';
 import { Otp } from './features/auth/Otp';
 import { Role } from './features/auth/Role';
 import { Signup } from './features/auth/Signup';
 import { Waiting } from './features/auth/Waiting';
+import { DriverEarnings } from './features/driver/Earnings';
 import { JobDetail } from './features/driver/JobDetail';
 import { DriverJobs } from './features/driver/Jobs';
 import { DriverTrip } from './features/driver/Trip';
@@ -25,7 +29,9 @@ import { MakeOffer } from './features/recycler/MakeOffer';
 import { RecyclerOrderDetail } from './features/recycler/OrderDetail';
 import { RecyclerOrders } from './features/recycler/Orders';
 import { PayDeposit } from './features/recycler/PayDeposit';
-import { AppShell, AuthShell, PlaceholderHome, PublicShell, RouteGuard } from './features/shared/layout/shells';
+import { WeighCheck } from './features/recycler/WeighCheck';
+import { AppShell, AuthShell, PublicShell, RouteGuard } from './features/shared/layout/shells';
+import { Notifications } from './features/shared/notifications/Notifications';
 import { Profile } from './features/shared/profile/Profile';
 
 export const router = createBrowserRouter([
@@ -79,17 +85,18 @@ export const router = createBrowserRouter([
       { path: '/recycler/orders', element: <RecyclerOrders /> },
       { path: '/recycler/orders/:orderId', element: <RecyclerOrderDetail /> },
       { path: '/recycler/orders/:orderId/pay', element: <PayDeposit /> },
-      { path: '/recycler/orders/:orderId/check', element: <PlaceholderHome title="Weigh and check" /> },
+      { path: '/recycler/orders/:orderId/check', element: <WeighCheck /> },
       { path: '/driver', element: <DriverJobs /> },
       { path: '/driver/jobs/:orderId', element: <JobDetail /> },
       { path: '/driver/trip', element: <DriverTrip /> },
-      { path: '/driver/earnings', element: <PlaceholderHome title="Driver Earnings" /> },
+      { path: '/driver/earnings', element: <DriverEarnings /> },
       { path: '/admin/approvals', element: <Approvals /> },
       { path: '/admin/listings', element: <AdminListings /> },
-      { path: '/admin/disputes', element: <PlaceholderHome title="Admin Disputes" /> },
-      { path: '/admin/summary', element: <PlaceholderHome title="Admin Summary" /> },
+      { path: '/admin/disputes', element: <AdminDisputes /> },
+      { path: '/admin/disputes/:orderId', element: <DisputeDetail /> },
+      { path: '/admin/summary', element: <AdminSummary /> },
       { path: '/profile', element: <Profile /> },
-      { path: '/notifications', element: <PlaceholderHome title="Notifications" /> },
+      { path: '/notifications', element: <Notifications /> },
     ],
   },
   {
