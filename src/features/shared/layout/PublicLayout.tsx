@@ -2,6 +2,7 @@ import { List, X } from '@phosphor-icons/react';
 import { type ReactNode, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router';
+import { company, hasContactInfo } from '../../../content/company';
 import { useUser } from '../../../data/session';
 import { type Lang, setLanguage } from '../../../l10n';
 import { roleHome } from './guard';
@@ -26,6 +27,7 @@ export function PublicLayout({ children }: { children: ReactNode }) {
     { to: '/buy-scrap', label: t('core.buyScrap') },
     { to: '/how-it-works', label: t('core.howItWorks') },
     { to: '/careers', label: t('core.careers') },
+    ...(hasContactInfo(company) ? [{ to: '/contact', label: t('core.contact') }] : []),
   ];
 
   const ctaTo = user ? roleHome(user.role) : '/login';
@@ -151,6 +153,13 @@ export function PublicLayout({ children }: { children: ReactNode }) {
                     {t('core.careers')}
                   </Link>
                 </li>
+                {hasContactInfo(company) ? (
+                  <li>
+                    <Link to="/contact" className={styles.footerLink}>
+                      {t('core.contact')}
+                    </Link>
+                  </li>
+                ) : null}
               </ul>
             </div>
 

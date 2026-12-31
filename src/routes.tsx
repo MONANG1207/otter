@@ -22,7 +22,19 @@ import { PostDetails } from './features/factory/PostDetails';
 import { PostPhotos } from './features/factory/PostPhotos';
 import { PostPickup } from './features/factory/PostPickup';
 import { TrackOrder } from './features/factory/TrackOrder';
+import { About } from './features/public/About';
+import { BuyScrap } from './features/public/BuyScrap';
+import { Careers } from './features/public/Careers';
+import { Contact } from './features/public/Contact';
+import { DriveWithUs } from './features/public/DriveWithUs';
+import { Help } from './features/public/Help';
 import { Home as PublicHome } from './features/public/Home';
+import { HowItWorks } from './features/public/HowItWorks';
+import { JobDetail as PublicJobDetail } from './features/public/JobDetail';
+import { Privacy, RefundPolicy, Terms } from './features/public/Legal';
+import { Pricing } from './features/public/Pricing';
+import { ScrapTypes } from './features/public/ScrapTypes';
+import { SellScrap } from './features/public/SellScrap';
 import { RecyclerHome } from './features/recycler/Home';
 import { ListingDetail } from './features/recycler/ListingDetail';
 import { MakeOffer } from './features/recycler/MakeOffer';
@@ -39,20 +51,20 @@ export const router = createBrowserRouter([
     element: <PublicShell />,
     children: [
       { path: '/', element: <PublicHome /> },
-      { path: '/sell-scrap', element: <PublicHome /> },
-      { path: '/buy-scrap', element: <PublicHome /> },
-      { path: '/drive-with-us', element: <PublicHome /> },
-      { path: '/how-it-works', element: <PublicHome /> },
-      { path: '/pricing', element: <PublicHome /> },
-      { path: '/scrap-types', element: <PublicHome /> },
-      { path: '/about', element: <PublicHome /> },
-      { path: '/careers', element: <PublicHome /> },
-      { path: '/careers/:jobId', element: <PublicHome /> },
-      { path: '/contact', element: <PublicHome /> },
-      { path: '/help', element: <PublicHome /> },
-      { path: '/terms', element: <PublicHome /> },
-      { path: '/privacy', element: <PublicHome /> },
-      { path: '/refund-policy', element: <PublicHome /> },
+      { path: '/sell-scrap', element: <SellScrap /> },
+      { path: '/buy-scrap', element: <BuyScrap /> },
+      { path: '/drive-with-us', element: <DriveWithUs /> },
+      { path: '/how-it-works', element: <HowItWorks /> },
+      { path: '/pricing', element: <Pricing /> },
+      { path: '/scrap-types', element: <ScrapTypes /> },
+      { path: '/about', element: <About /> },
+      { path: '/careers', element: <Careers /> },
+      { path: '/careers/:jobId', element: <PublicJobDetail /> },
+      { path: '/contact', element: <Contact /> },
+      { path: '/help', element: <Help /> },
+      { path: '/terms', element: <Terms /> },
+      { path: '/privacy', element: <Privacy /> },
+      { path: '/refund-policy', element: <RefundPolicy /> },
     ],
   },
   {

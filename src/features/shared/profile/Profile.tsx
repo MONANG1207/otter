@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
 import type { Role } from '../../../data/models';
 import { demoUserId } from '../../../data/seed';
 import { setUserId, useUser } from '../../../data/session';
@@ -99,6 +99,12 @@ export function Profile() {
             Admin view
           </AppButton>
         </div>
+      </div>
+
+      <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-16)' }}>
+        <Link to="/help">Help and support</Link>
+        <Link to="/terms">{t('core.terms')}</Link>
+        <Link to="/privacy">{t('core.privacy')}</Link>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-12)' }}>
